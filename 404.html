@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <title>De deur</title>
+  <style>body { background: #050506; color: #c9c0ad; font-family: "Courier New", monospace; display: grid; place-items: center; min-height: 100vh; margin: 0; } a { color: #e9c77b; }</style>
+</head>
+<body>
+  <p id="tekst">Deze pagina bestaat niet.</p>
+  <script>
+    /* Iemand opent direct een pagina onder app/ (bijv. op een nieuw apparaat, nog zonder service worker):
+     * stuur door naar de inlogpagina, die daarna terugstuurt naar dezelfde pagina. */
+    (function () {
+      var p = location.pathname;
+      var i = p.indexOf('/app/');
+      if (i < 0) return;
+      var basis = p.slice(0, i + 1);
+      var terug = p.slice(i + 5);
+      var ga = window.GidiInlogGa || function (u) { location.replace(u); };
+      ga(basis + '?terug=' + encodeURIComponent(terug));
+    })();
+  </script>
+</body>
+</html>
